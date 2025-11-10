@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>∀ Cuantificador Universal - Para Todos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="title-section">
+                <h1 class="main-title">
+                    <span class="forall-symbol">∀</span>
+                    Cuantificador Universal
+                </h1>
+                <p class="subtitle">"Para Todos" en Validación de Reglas de Negocio</p>
+            </div>
+        </header>
+
+        <!-- Símbolos Matemáticos -->
+        <section class="symbols-section">
+            <div class="symbols-card">
+                <h2>🔤 ¿Qué significan estos símbolos?</h2>
+                <p class="intro-text">Antes de comenzar, entendamos los símbolos matemáticos:</p>
+                
+                <div class="symbols-grid">
+                    <div class="symbol-item">
+                        <div class="symbol-big">∀</div>
+                        <h3>Para todos</h3>
+                        <p>Se lee: "Para todo" o "Para cada"<br>
+                        <strong>Ejemplo:</strong> ∀x significa "para todo x"</p>
+                    </div>
+                    
+                    <div class="symbol-item">
+                        <div class="symbol-big">∈</div>
+                        <h3>Pertenece a</h3>
+                        <p>Se lee: "pertenece a" o "está en"<br>
+                        <strong>Ejemplo:</strong> x ∈ A significa "x pertenece al conjunto A"</p>
+                    </div>
+                    
+                    <div class="symbol-item">
+                        <div class="symbol-big">></div>
+                        <h3>Mayor que</h3>
+                        <p>Se lee: "mayor que"<br>
+                        <strong>Ejemplo:</strong> 5 > 0 significa "5 es mayor que 0"</p>
+                    </div>
+                    
+                    <div class="symbol-item">
+                        <div class="symbol-big">∃</div>
+                        <h3>Existe</h3>
+                        <p>Se lee: "existe al menos uno"<br>
+                        <strong>Ejemplo:</strong> ∃x significa "existe un x"</p>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h3>📖 Juntando todo:</h3>
+                    <div class="formula-explanation">
+                        <div class="formula-large">∀x ∈ Carrito: stock(x) > 0</div>
+                        <div class="translation">
+                            ⬇️ Se lee como ⬇️
+                        </div>
+                        <div class="plain-text">
+                            "Para todo x que pertenece al Carrito,<br>
+                            el stock de x debe ser mayor que 0"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concepto Central -->
+        <section class="concept-section">
+            <div class="concept-card">
+                <h2>💡 Concepto Central</h2>
+                <p class="concept-text">
+                    El cuantificador universal <strong>"Para todos" (∀)</strong> valida que 
+                    <span class="highlight">TODOS</span> los elementos de una lista cumplan una condición.
+                </p>
+                <div class="formula-box">
+                    <span class="formula">∀x ∈ Carrito: stock(x) > 0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Regla de Negocio -->
+        <section class="rule-section">
+            <div class="rule-card">
+                <h2>📋 Regla de Negocio</h2>
+                <div class="rule-box">
+                    <p class="rule-text">
+                        "Para todos <span class="forall-symbol">∀</span> los productos en el carrito,
+                        el <strong>stock</strong> debe ser mayor a <strong>0</strong>"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carrito Interactivo -->
+        <section class="cart-section">
+            <h2>🛒 Carrito de Compras</h2>
+            <div id="cartItems" class="cart-items"></div>
+            
+            <button id="validateBtn" class="validate-btn">
+                <span class="btn-icon">✓</span>
+                Validar Carrito
+            </button>
+            
+            <button id="resetBtn" class="reset-btn">
+                🔄 Reiniciar
+            </button>
+        </section>
+
+        <!-- Resultado de Validación -->
+        <section class="result-section" id="resultSection" style="display: none;">
+            <div id="resultCard" class="result-card">
+                <div id="resultIcon" class="result-icon"></div>
+                <h3 id="resultTitle" class="result-title"></h3>
+                <p id="resultMessage" class="result-message"></p>
+            </div>
+        </section>
+
+        <!-- Código del Bucle FOR -->
+        <section class="code-section">
+            <h2>💻 Implementación con Bucle FOR</h2>
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-language">JavaScript</span>
+                    <span class="code-badge">Cuantificador ∀</span>
+                </div>
+                <pre class="code-block"><code id="codeContent">function validarCarrito(carrito) {
+    // ∀ producto ∈ carrito
+    for (let i = 0; i < carrito.length; i++) {
+        const producto = carrito[i];
+        
+        // Verificar: stock > 0
+        if (producto.stock <= 0) {
+            // Si UNO no cumple, retorna false
+            return false;
+        }
+    }
+    
+    // Si TODOS cumplen, retorna true
+    return true;
+}</code></pre>
+            </div>
+
+            <!-- Explicación del código -->
+            <div class="explanation-grid">
+                <div class="explanation-card">
+                    <div class="step-number">1</div>
+                    <h4>Recorrer TODOS</h4>
+                    <p>El bucle <code>for</code> recorre cada elemento del carrito</p>
+                </div>
+                <div class="explanation-card">
+                    <div class="step-number">2</div>
+                    <h4>Validar condición</h4>
+                    <p>Verifica si <code>stock > 0</code> para cada producto</p>
+                </div>
+                <div class="explanation-card">
+                    <div class="step-number">3</div>
+                    <h4>Retornar resultado</h4>
+                    <p>Si UNO falla → <code>false</code><br>Si TODOS cumplen → <code>true</code></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Segundo Ejemplo: Estudiantes -->
+        <section class="second-example-section">
+            <div class="example-divider">
+                <h2>🎓 Otro Ejemplo: Validación de Estudiantes</h2>
+                <p>Veamos otro caso práctico del cuantificador universal</p>
+            </div>
+
+            <div class="example-rule-card">
+                <h3>📋 Regla de Negocio #2</h3>
+                <div class="rule-box-2">
+                    <p class="rule-text-2">
+                        "Para todos <span class="forall-symbol">∀</span> los estudiantes en el curso,
+                        la <strong>nota final</strong> debe ser mayor o igual a <strong>60</strong> para aprobar"
+                    </p>
+                </div>
+                <div class="formula-box-2">
+                    <span class="formula">∀e ∈ Estudiantes: nota(e) ≥ 60</span>
+                </div>
+            </div>
+
+            <div class="students-container">
+                <h3>👨‍🎓 Lista de Estudiantes</h3>
+                <div id="studentsGrid" class="students-grid"></div>
+                
+                <div class="buttons-container">
+                    <button id="validateStudents" class="validate-btn-2">
+                        <span class="btn-icon">✓</span>
+                        Validar Aprobación del Curso
+                    </button>
+                    
+                    <button id="resetStudents" class="reset-btn-2">
+                        🔄 Reiniciar Ejemplo
+                    </button>
+                </div>
+            </div>
+
+            <div class="result-section-2" id="resultSection2" style="display: none;">
+                <div id="resultCard2" class="result-card-2">
+                    <div id="resultIcon2" class="result-icon-2"></div>
+                    <h3 id="resultTitle2" class="result-title-2"></h3>
+                    <p id="resultMessage2" class="result-message-2"></p>
+                </div>
+            </div>
+
+            <div class="code-card-2">
+                <div class="code-header-2">
+                    <span class="code-language">JavaScript</span>
+                    <span class="code-badge">Cuantificador ∀</span>
+                </div>
+                <pre class="code-block"><code>function validarAprobacionCurso(estudiantes) {
+    // ∀ estudiante ∈ curso
+    for (let i = 0; i < estudiantes.length; i++) {
+        const estudiante = estudiantes[i];
+        
+        // Verificar: nota >= 60
+        if (estudiante.nota < 60) {
+            // Si UNO reprueba, el curso no puede cerrarse
+            return false;
+        }
+    }
+    
+    // Si TODOS aprueban, el curso puede cerrarse
+    return true;
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Grupo 6 - Cuantificador Universal en Validación</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
